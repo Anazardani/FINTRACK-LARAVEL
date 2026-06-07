@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+ |  Penyesuaian dasar tema dark
+ | ========================================================= */
+@layer base {
+    body {
+        @apply bg-base text-zinc-100 font-sans antialiased;
+        /* Tekstur halus berupa radial glow agar background tidak datar. */
+        background-image:
+            radial-gradient(60rem 60rem at 110% -10%, rgba(52, 211, 153, .07), transparent 60%),
+            radial-gradient(50rem 50rem at -10% 10%, rgba(56, 189, 248, .05), transparent 55%);
+        background-attachment: fixed;
+    }
+
+    /* Angka uang lebih enak dibaca dengan font monospace + tabular. */
+    .amount {
+        @apply font-mono tabular-nums tracking-tight;
+    }
+}
+
+/* =========================================================
+ |  Komponen reusable (clean: dipakai berulang di view)
+ | ========================================================= */
+@layer components {
+    .card {
+        @apply rounded-2xl border border-line bg-surface/80 backdrop-blur;
+    }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5
+               text-sm font-semibold transition focus:outline-none
+               focus:ring-2 focus:ring-brand/40 disabled:opacity-50;
+    }
+
+    .btn-primary {
+        @apply btn bg-brand text-base hover:bg-brand-soft;
+    }
+
+    .btn-ghost {
+        @apply btn border border-line bg-surface-2 text-zinc-200 hover:border-brand/40;
+    }
+
+    .input {
+        @apply w-full rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 text-sm
+               text-zinc-100 placeholder-mute transition
+               focus:border-brand/60 focus:outline-none focus:ring-2 focus:ring-brand/20;
+    }
+
+    .label {
+        @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-mute;
+    }
+
+    .nav-link {
+        @apply flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium
+               text-mute transition hover:bg-surface-2 hover:text-zinc-100;
+    }
+
+    .nav-link-active {
+        @apply bg-surface-2 text-zinc-100 shadow-glow;
+    }
+}
