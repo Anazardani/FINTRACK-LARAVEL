@@ -11,7 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // Alias middleware 'admin' -> hanya user is_admin yang boleh.
+        // Percayai proxy Railway -> Laravel jadi tahu request aslinya https,
+        // sehingga semua tautan CSS/JS/form ikut https (tidak diblokir browser).
+        $middleware->trustProxies(at: '*');
+
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
         ]);
